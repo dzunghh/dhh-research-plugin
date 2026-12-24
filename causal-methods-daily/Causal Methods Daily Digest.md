@@ -8,6 +8,7 @@ Hub note for the **causal inference & biostatistics methods daily digest** — a
 
 ## All digests (newest first)
 
+- [[2026-12-24]]
 - [[2026-12-23]]
 - [[2026-12-22]]
 - [[2026-12-21]]
