@@ -61,7 +61,12 @@ Use for `appraise`, and when `critical-appraisal` or `academic-paper-reviewer` h
 10. **Sensitivity.** E-value, negative control, bias analysis, alternative adjustment sets or grace periods? `causal-identification.md`
 11. **Language.** Is the strength of the causal wording matched to what the design and checks support (rule below)?
 
-<!-- TODO(human): causal-language rule – see the Learn by Doing request -->
+**Causal-language rule.** The wording follows the verdict, not what the authors intended.
+- *Association only*: any of items 1, 3, 4 or 6 is rated No, or the CI includes the null and no other evidence supports a causal reading. Write "associated with" or "higher/lower risk among". Do not write "effect", "reduces", "causes" or "prevents", and draw no policy conclusion.
+- *Supported under stated assumptions*: items 1–7 are at least Partly, and item 10 has at least one analysis. "Effect" or "estimated to reduce" is acceptable only in the same sentence as the main assumption (e.g. "assuming no unmeasured confounding by frailty").
+- *Causal claim supported*: items 1–7 are Yes, item 10 includes an analysis that would detect the main threat, and the result agrees with a different design (trial, MR, natural experiment). Plain causal verbs are then acceptable.
+- MR, IV and target trial emulations follow the same rule, and the sentence must name their assumptions. MR and IV swap exchangeability for other untestable ones (instrument independence, exclusion restriction, monotonicity). Emulating a target trial does not: it still needs no unmeasured confounding, at baseline and for censoring.
+- The rule applies to the conclusion, not the aim. A plainly stated causal question (Hernán's "C-word" argument) beats association wording that readers then take as causal. If the exposure is a state (BMI, deprivation), any claim about an intervention needs its own target trial.
 
 **Overall judgement.** Give a one-line verdict: *causal claim supported*, *supported under stated assumptions*, or *association only*. Name the item that drives it, and the analysis that would most strengthen the claim.
 
