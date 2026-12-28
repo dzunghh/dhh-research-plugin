@@ -13,7 +13,7 @@ Harper finds errors, write-good style weaknesses; you add the rest. Change nothi
 2. `fetched` in `vendor/MANIFEST.json` over 30 days old → run `-Check`; if stale, ask, then `-Update`. Otherwise skip.
 3. `powershell -File scripts/grammer.ps1 -Path <file>` (British dialect, `user-dict.txt` applied).
 4. `MISSING: <tool>` → apply its half of `references/fallback-rules.md`; say "fallback mode".
-5. Your checks: em-dash → en-dash; clichés; US spellings; "significant" without a statistic; Methods tense drift. Author style (succinct, direct): sentence over 25 words; sentence restating the previous one; paragraph opening with background or hedging, not its claim.
+5. Your checks: em-dash → en-dash; clichés; US spellings; "significant" without a statistic; Methods tense drift. Author style (`references/author-style.md` – read it): sentence over 25 words (advisory; keep the author's rhythm, never auto-split); sentence restating the previous one; paragraph opening with background or hedging, not its claim.
 6. Discard hits in code, maths, citations, references, tables, quotes – one line under the table, never rows.
 7. PEEL pass on each argument paragraph (Introduction, Discussion, argued prose; skip headings, lists, Methods procedure).
 
@@ -42,6 +42,8 @@ After the author answers: write `name_v.[N].c_[YYMMDD].ext` beside the original 
 | Genuine hedging (`many`, `may`) | advisory |
 | `maximum likelihood`, `significantly` with p/CI, `very` in a quote | discard |
 | `There are/is` | advisory |
+| Items under "Do not imitate" in the author profile | error |
+| `OxfordComma`, `datasource(s)` | discard – author style |
 | Unknown technical term or place name | suggest adding to `user-dict.txt` |
 
 ## Common mistakes

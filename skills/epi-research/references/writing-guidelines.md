@@ -69,6 +69,8 @@ Opening for null finding:
 
 ## Writing Style Principles
 
+For the author's own prose, also follow `../../grammer/references/author-style.md`.
+
 **Quantify — never be vague:**
 - ❌ "robust findings" → ✓ "consistent across all 5 sensitivity analyses"
 - ❌ "significant impact" → ✓ "18% reduction in risk"

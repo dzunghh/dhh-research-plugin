@@ -17,6 +17,10 @@ Scientific writing is a process for communicating research with precision and cl
 
 **Critical Principle: Always write in full paragraphs with flowing prose. Never submit bullet points in the final manuscript.** Use a two-stage process: first create section outlines with key points using research-lookup, then convert those outlines into complete paragraphs.
 
+## Author Style
+
+Before drafting or revising the author's prose, read `../grammer/references/author-style.md`. Journal and reporting-guideline rules override it.
+
 ## When to Use This Skill
 
 This skill should be used when:
