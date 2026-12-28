@@ -92,6 +92,8 @@ Literature reviews follow a structured, multi-phase workflow:
 
 ### Phase 2: Systematic Literature Search
 
+**Connectors first.** If the Consensus, PubMed, FastTrack or Elicit connectors are available, use them for scoping and leads, following `epi-research/references/literature-sources.md`. Consensus is a semantic search, not a reproducible database: the documented search still runs in the databases below, and every citation is verified in PubMed or by DOI. Without the connectors, go straight to the databases.
+
 1. **Multi-Database Search**:
 
    Select databases appropriate for the domain:
