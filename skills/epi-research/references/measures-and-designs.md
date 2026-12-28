@@ -42,7 +42,7 @@ Three families; the useful output for a user is not the label but the **directio
 - **Selection bias** — cases and controls (or exposed/unexposed) enter the study or the analysis
   with unequal probability related to both exposure and outcome. Loss to follow-up, control
   selection (Berkson's bias in hospital-based studies), self-selection into a study. Structurally
-  a collider problem (see `causal-identification.md`).
+  a collider problem (see `causal-inference/references/causal-identification.md`).
 - **Information/measurement bias** — differential or non-differential misclassification of
   exposure or outcome. Non-differential misclassification of a binary exposure biases *toward*
   the null (predictable direction); differential misclassification (recall bias in case-control
@@ -82,11 +82,11 @@ close to content-free.
 ## Cross-reference
 
 Bias direction and adjustment-set reasoning here connect to identifiability conditions in
-`causal-identification.md`; risk-of-bias tool selection for pooling multiple studies is in
+`causal-inference/references/causal-identification.md`; risk-of-bias tool selection for pooling multiple studies is in
 `evidence-synthesis.md`.
 
 ## See also
 
-- Hazards of hazard ratios (time-varying HRs, built-in selection bias) and IPW/g-formula survival curves: `g-methods-point-treatment.md` Ch.17
+- Hazards of hazard ratios (time-varying HRs, built-in selection bias) and IPW/g-formula survival curves: `causal-inference/references/g-methods-point-treatment.md` Ch.17
 - Communicating absolute vs relative risk, expected frequencies, screening PPV: `statistical-reasoning.md` §2 and §12
-- Collider-induced paradoxes (birth-weight, Berkson): `causal-graphs-pearl.md` §6–7
+- Collider-induced paradoxes (birth-weight, Berkson): `causal-inference/references/causal-graphs-pearl.md` §6–7

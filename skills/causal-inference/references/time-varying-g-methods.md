@@ -1,7 +1,7 @@
 # Time-varying Treatments, G-methods and Target Trial Emulation (Hernán & Robins Part III)
 
 Distilled from Hernán & Robins, *Causal Inference: What If* (2020), Part III, Ch.19–22 (the 2020 edition
-has no Ch.23+). Own words; cited (H&R §x.y / FP / TP). Software outside the book is flagged as such.
+has no Ch.23+; the 2026 edition adds Ch.23 on mediation – see `counterfactuals-mediation.md` §D; its target-trial updates are in `target-trial-emulation.md`). Own words; cited (H&R §x.y / FP / TP). Software outside the book is flagged as such.
 Point-treatment g-methods: `g-methods-point-treatment.md`. Time-fixed identification: `causal-identification.md`.
 
 **Contents**: 1 time-varying treatments & sequential identifiability · 2 treatment-confounder feedback ·

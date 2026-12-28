@@ -635,5 +635,5 @@ For health-research questions, load the matching reference from the `epi-researc
 
 - Code templates and HealthyR/finalfit modelling strategy, diagnostics and missing data – `statistical-methods.md`
 - Interpreting p-values, intervals, Bayes, multiple testing and prediction-model evaluation – `statistical-reasoning.md`
-- Causal effect estimation: IPW, g-formula, g-estimation, IV, causal survival – `g-methods-point-treatment.md`; time-varying treatments – `time-varying-g-methods.md`; adjustment sets and ML estimators (AIPW, DML, causal forests) – `causal-estimation.md`
-- Never present a regression coefficient as a causal effect without naming the identification conditions (`causal-identification.md`).
+- Causal effect estimation: IPW, g-formula, g-estimation, IV, causal survival – `causal-inference/references/g-methods-point-treatment.md`; time-varying treatments – `causal-inference/references/time-varying-g-methods.md`; adjustment sets and ML estimators (AIPW, DML, causal forests) – `causal-inference/references/causal-estimation.md`
+- Never present a regression coefficient as a causal effect without naming the identification conditions (`causal-inference/references/causal-identification.md`).

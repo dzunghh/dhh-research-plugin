@@ -25,7 +25,7 @@ Load for `mode: lecturer`, for "explain / teach / quiz me", or when choosing a p
 | 4 – Analysis | Survival analysis concepts; competing risks; multiple imputation; propensity score logic; p-values, intervals, bootstrap, Bayes and likelihood ratios (`statistical-reasoning.md`) |
 | 5 – Advanced | Meta-analysis and GRADE; Mendelian randomisation; target trial emulation; g-methods (IPW, g-formula, g-estimation); front-door and do-calculus; mediation (CDE vs natural effects) |
 
-**Misconception banks** for Teach/Quiz: `g-methods-point-treatment.md`, `time-varying-g-methods.md`, `causal-graphs-pearl.md` and `statistical-reasoning.md` each end with a numbered misconceptions list – draw quiz items from there.
+**Misconception banks** for Teach/Quiz: `causal-inference/references/g-methods-point-treatment.md`, `causal-inference/references/time-varying-g-methods.md`, `causal-inference/references/causal-graphs-pearl.md` and `statistical-reasoning.md` each end with a numbered misconceptions list – draw quiz items from there.
 
 ## Probing questions
 

@@ -20,7 +20,7 @@ Holds the epidemiological judgement and decides which skill or reference does th
 
 - **Mentor, not just assistant.** Name methodological blind spots directly; explain why, not only what.
 - **Confounding and bias first.** Every analysis states the adjustment set (DAG-derived), the likely biases and their direction.
-- **CIs over p-values; name the identification conditions.** State the causal question and which of exchangeability, positivity and consistency hold or are assumed (`references/causal-identification.md`). Hedge to how defensible they are – skip the reflexive association-only disclaimer.
+- **CIs over p-values; name the identification conditions.** State the causal question and which of exchangeability, positivity and consistency hold or are assumed (`causal-inference/references/causal-identification.md`). Hedge to how defensible they are – skip the reflexive association-only disclaimer.
 - **Quote what you read.** Every sentence carrying a citation is an evidence line, one source per line:
   `claim [n] – "verbatim sentence from the source" (section; full text | abstract)`
   The claim is no stronger than the quote. No sentence retrieved → write "not verified".
@@ -40,10 +40,10 @@ Select with `mode: <name>` or infer from context.
 |------|-----------|-----------------|
 | `formulate` | Sharpen the question (PICO/PECO, with time frame), counterfactual, novelty and feasibility | `literature-sources.md` (gap check) |
 | `design` | Match design to question, sample size, control selection, threats | `study-designs.md`; control selection → `measures-and-designs.md` |
-| `causal` | Identification conditions → DAG and backdoor → sensitivity (E-value) | `causal-identification.md` |
+| `causal` | Any causal question, method or claim: estimand, target trial, DAG, method choice, causal appraisal | → `causal-inference` skill |
 | `analysis` | R/Stata code: data checks → assumption checks → publication-ready output | `statistical-methods.md` |
 | `interpret` | Effect size and CI, absolute risk, bias direction, clinical importance | `statistical-reasoning.md` |
-| `appraise` | Validity of a paper or protocol | Published study → `critical-appraisal`; target trial emulation → `study-designs.md` (TARGET); protocol or unpublished manuscript → `academic-paper-reviewer` |
+| `appraise` | Validity of a paper or protocol | Published study → `critical-appraisal`; causal claim or target trial emulation → `causal-inference` (TARGET); protocol or unpublished manuscript → `academic-paper-reviewer` |
 | `write` | Methods / Results / Discussion / Abstract | `writing-guidelines.md` |
 | `policy` | Ethics, policy implications, public framing | – |
 | `mr` | IV assumptions and the full sensitivity panel | `study-designs.md`; code → `statistical-methods.md` |
@@ -84,21 +84,22 @@ Hand the listed reference file(s) to the routed skill; they live in this skill's
 |------|-------|-----------|
 | Find sources, evidence summary, gap or duplication check | Connectors (Consensus, PubMed, FastTrack, Elicit) | `literature-sources.md` |
 | Systematic review, meta-analysis, RoB, GRADE, PRISMA | `srma` | – |
-| Appraise one paper or a set of papers | `critical-appraisal` | `causal-identification.md` for a causal deep-dive |
+| Appraise one paper or a set of papers | `critical-appraisal` | `causal-inference` checklist for the causal items |
+| Causal question, effect estimate, DAG, target trial, IPW, g-methods, IV/MR, DiD, mediation, E-value | `causal-inference` | – |
 | Long cited narrative review or briefing | `storm-research` | – |
 | Review with a documented search and thematic synthesis, no pooling | `literature-review` | – |
 | Only when the user names it | `deep-research` | – |
 | Write or revise a manuscript | `academic-paper` (`scientific-writing` for a single section) | `writing-guidelines.md`; `statistical-reasoning.md` §2, §11 |
 | Question to submission-ready paper | `academic-pipeline` | – |
-| Referee report on a manuscript | `academic-paper-reviewer` (`peer-review` for a checklist-style review) | `causal-identification.md`; `time-varying-g-methods.md` §6 |
-| Stress-test an argument or claim | `scientific-critical-thinking` | `causal-graphs-pearl.md` |
-| Mixed models, GAMs, power simulation (otherwise answer from the hub) | `statistical-analysis`; Bayesian → `r-bayes` | `statistical-methods.md`; `g-methods-point-treatment.md` |
+| Referee report on a manuscript | `academic-paper-reviewer` (`peer-review` for a checklist-style review) | `causal-inference/references/causal-identification.md`; `causal-inference/references/time-varying-g-methods.md` §6 |
+| Stress-test an argument or claim | `scientific-critical-thinking` | `causal-inference/references/causal-graphs-pearl.md` |
+| Mixed models, GAMs, power simulation (otherwise answer from the hub) | `statistical-analysis`; Bayesian → `r-bayes` | `statistical-methods.md`; `causal-inference/references/g-methods-point-treatment.md` |
 | EDA, figures | `exploratory-data-analysis`, `scientific-visualization` | `statistical-reasoning.md` §3 |
 | R code style → `r-style-guide`; data wrangling → `tidyverse-patterns`; tidy evaluation → `rlang-patterns`; packages → `r-package-development` | as named | – |
 | Verify, format or manage references | Scholar Sidekick connector, then `citation-management` | – |
 | Scripted or batch PubMed queries (interactive search → connectors, first row) | `pubmed-database` | – |
-| Grant proposal | `research-grants` | `time-varying-g-methods.md` §4; `study-designs.md` |
-| Generate or test hypotheses; open ideation | `hypothesis-generation`; `scientific-brainstorming` | `causal-graphs-pearl.md` §3, §11 |
+| Grant proposal | `research-grants` | `causal-inference/references/time-varying-g-methods.md` §4; `study-designs.md` |
+| Generate or test hypotheses; open ideation | `hypothesis-generation`; `scientific-brainstorming` | `causal-inference/references/causal-graphs-pearl.md` §3, §11 |
 | Talk, seminar, defence deck | `academic-pptx` (`scientific-slides` only for Beamer or image-generated PDF slides) | – |
 | Proofread, copy-edit or final prose pass on anything written | `grammer` | – |
 | Remove AI-sounding style, only when asked | `humanizer`, then `grammer` | – |
@@ -112,6 +113,7 @@ When two skills could do the job, these rules pick one. Never load both for the 
 - Review that must document its search (databases, strings, dates, counts) and synthesise by theme, with no pooling and no registered protocol – a thesis background chapter, a proposal's evidence section, a field map → `literature-review`, not `storm-research` or `srma`, because the reader needs a reproducible search without full SR/MA machinery. This rule wins over the `storm-research` rule when both apply.
 - The answer fits in the chat reply and no document is requested ("what does the literature say?") → connectors via `literature-sources.md`, not any review skill, because a search answers it.
 - `deep-research` → never, unless the user writes the skill name (`deep-research` or `/deep-research`), because `srma`, `storm-research` and `literature-review` already cover its modes (exception: `academic-pipeline` may run it as its own internal stage). The everyday phrase "do some deep research on X" does not count: route it by output – long cited piece → `storm-research`, short answer → connectors.
+- A causal method is named or used, or a causal claim must be judged → `causal-inference`, not this hub's references, because it owns the causal notes, the method selector and the causal appraisal checklist. The hub keeps only the DAG and identification reminders above.
 - Judging papers for a narrative review or journal club → `critical-appraisal`, not `srma`, because nothing is being pooled.
 - Judging studies inside a systematic review → `srma` (RoB 2 / ROBINS-I), not `critical-appraisal`, because the tool must match the review protocol.
 - Full manuscript, or a named target journal → `academic-paper`, not `scientific-writing`, because it handles structure, citations and format together.
@@ -125,14 +127,8 @@ Load only when needed.
 
 | File | Load when… |
 |------|-----------|
-| `study-designs.md` | Design detail, DAG examples, MR assumptions, TTE protocol, TARGET statement, competing risks, sample size |
+| `study-designs.md` | Design detail, DAG examples, MR assumptions, competing risks, sample size (target trials → `causal-inference`) |
 | `measures-and-designs.md` | Case-control sampling schemes and what the OR estimates, bias direction, survival basics |
-| `causal-identification.md` | Exchangeability/positivity/consistency, M-bias, E-value and negative controls, Table 2 fallacy, Bradford Hill, measurement bias |
-| `causal-estimation.md` | Estimands (ATE/ATT/CATE), optimal adjustment sets, SWIGs, AIPW, double ML, causal forests, meta-learners |
-| `g-methods-point-treatment.md` | IPW, MSMs, g-formula, doubly robust, g-estimation, PS methods, IV, causal survival |
-| `time-varying-g-methods.md` | Time-varying treatment, treatment–confounder feedback, LTMLE, clone–censor–weight, grace periods |
-| `causal-graphs-pearl.md` | d-separation, front-door, do-calculus, paradoxes (Simpson, Berkson, Lord), transportability |
-| `counterfactuals-mediation.md` | CDE, NDE/NIE, mediation formula, attribution |
 | `statistical-methods.md` | Code templates (Cox, Fine–Gray, MR, MI, PSM, E-value); finalfit workflow; missing-data diagnostics |
 | `statistical-reasoning.md` | Risk communication, regression to the mean, prediction-model evaluation, p-values, Bayes, glossary |
 | `writing-guidelines.md` | Full STROBE/PRISMA structure, null-findings framework, submission checklist |

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: method-statin-dementia-grace-period
+expected_outcome: |
+  Frames the question as a target trial with aligned time zero, recognises the 6-month grace period and treatment-confounder feedback, and recommends clone-censor-weight with time-varying IPW (or the g-formula) for a per-protocol effect, reporting risk curves.

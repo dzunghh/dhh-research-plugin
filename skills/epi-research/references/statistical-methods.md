@@ -176,7 +176,7 @@ evalues.RR(est = 1.8, lo = 1.3, hi = 2.5)
 ```
 
 Manual formula (risk ratio ≥ 1): `E = RR + sqrt(RR * (RR - 1))`. If RR < 1, invert first
-(`RR' = 1/RR`) then apply. See `references/causal-identification.md` for interpretation and a
+(`RR' = 1/RR`) then apply. See `causal-inference/references/causal-identification.md` for interpretation and a
 worked example.
 
 ---
@@ -354,7 +354,7 @@ AIC (§7.3.3): likelihood-based fit penalised for parameters; lower is better; t
 is meaningless – compare only models on the same data.
 
 > Epi note: this strategy targets a good explanatory model. For a causal question, choose
-> covariates from a DAG first and use AIC only among DAG-valid sets (`causal-identification.md`).
+> covariates from a DAG first and use AIC only among DAG-valid sets (`causal-inference/references/causal-identification.md`).
 ### Code (§7.2–7.3)
 ```r
 library(broom); library(ggfortify)

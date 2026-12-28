@@ -21,10 +21,10 @@ Where to find what this file used to hold:
 ## Kept here: the causal link
 
 GRADE's upgrade for **plausible residual opposing confounding** uses the same logic as the
-E-value in `causal-identification.md`, applied in the opposite direction. If unmeasured confounding
+E-value in `causal-inference/references/causal-identification.md`, applied in the opposite direction. If unmeasured confounding
 would have biased an observational pooled estimate *towards* the null, the true effect is probably
 at least as large as observed. When an observational meta-analysis needs that argument, or a
-bias analysis of its pooled estimate, use `causal-identification.md` here alongside srma's GRADE
+bias analysis of its pooled estimate, use `causal-inference/references/causal-identification.md` here alongside srma's GRADE
 section.
 
 Previous full version: `epi-research_references_evidence-synthesis_v.1.c_261025.md` in the skills `_backups` folder.

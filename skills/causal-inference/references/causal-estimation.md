@@ -140,7 +140,7 @@ estimand is not – regularisation bias leaks into the effect estimate.
 The APTS chapters on these (Ch.25–27) are empty stubs online.
 - **Mediation**: `counterfactuals-mediation.md`.
 - **Instrumental variables**: full treatment in `g-methods-point-treatment.md` (H&R Ch.16); Mendelian
-  randomisation in `study-designs.md`.
+  randomisation in `epi-research/references/study-designs.md`.
 - **Causal discovery** *[general knowledge]*: constraint-based (PC/FCI) and score-based algorithms learn
   a Markov equivalence class, not a single DAG, and rely on faithfulness. Use them to generate or
   stress-test a DAG, never as a substitute for subject-matter DAG building. R: `pcalg`, `bnlearn`.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: teach-potential-outcomes-vs-dags
+expected_outcome: |
+  Explains potential outcomes (counterfactual estimands, exchangeability/positivity/consistency) and DAGs (structure, backdoor criterion, d-separation), how they connect (backdoor adjustment set gives conditional exchangeability; SWIGs unify them), with one worked example, at a PhD-student level.

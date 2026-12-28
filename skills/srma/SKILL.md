@@ -99,7 +99,7 @@ The `assets/extract_*.csv`, `rob_template.csv` and `prisma_counts.csv` files are
 
 ## Routing
 
-- Causal questions about the evidence, such as confounding structure or the E-value for observational pooled estimates → `epi-research`.
+- Causal questions about the evidence, such as confounding structure or the E-value for observational pooled estimates → `causal-inference`. Whether a pooled estimate has a causal meaning (target population, collapsible effect measure, arm-based pooling) → `causal-inference/references/frameworks-and-synthesis.md` §Causal meta-analysis.
 - Writing the manuscript → `academic-paper`. Wider literature landscaping → `deep-research`.
 - Screening or extraction at scale → Elicit `create_systematic_review` (the user chooses depth). Elicit output still needs the dual check and source quotes from steps 4–5.
 

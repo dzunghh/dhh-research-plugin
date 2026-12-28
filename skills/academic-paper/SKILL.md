@@ -525,6 +525,6 @@ academic-paper + academic-paper-reviewer -> Peer review -> revision loop
 
 For health-research questions, load the matching reference from the `epi-research` skill (`C:/Users/admin/.claude/skills/epi-research/references/`) before answering, and apply it alongside this skill:
 
-- Methods wording for causal analyses (estimand, identification conditions, g-methods) – `causal-identification.md`, `time-varying-g-methods.md` §4
+- Methods wording for causal analyses (estimand, identification conditions, g-methods) – `causal-inference/references/causal-identification.md`, `causal-inference/references/time-varying-g-methods.md` §4
 - Reporting risk (absolute and relative), uncertainty and p-values correctly – `statistical-reasoning.md` §2, §8 and §11
 - STROBE/PRISMA structure and null findings – `writing-guidelines.md`

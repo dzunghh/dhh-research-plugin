@@ -4,7 +4,7 @@ Distilled from Spiegelhalter, *The Art of Statistics: Learning from Data* (2019)
 cites its chapter (Spiegelhalter Ch.N). Use for: communicating risk and uncertainty, interpreting p-values
 and intervals, screening logic, prediction-model evaluation, Bayesian intuition, research-integrity
 critique, and teaching non-statisticians. Code templates: `statistical-methods.md`; causal material:
-`causal-identification.md`.
+`causal-inference/references/causal-identification.md`.
 
 **Contents**: 1 PPDAC · 2 proportions & risk · 3 summarising · 4 populations & sampling · 5 causation ·
 6 regression · 7 prediction & algorithms · 8 intervals & bootstrap · 9 probability · 10 probability &

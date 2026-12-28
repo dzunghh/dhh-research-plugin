@@ -489,6 +489,6 @@ Follows the paper's language. Academic terms remain in English. User can overrid
 
 For health-research questions, load the matching reference from the `epi-research` skill (`C:/Users/admin/.claude/skills/epi-research/references/`) before answering, and apply it alongside this skill:
 
-- Causal-claim checks: identification conditions, adjustment-set errors (M-bias, mediator adjustment, Table 2 fallacy) – `causal-identification.md`, `causal-graphs-pearl.md` §5
-- Time-varying confounding, immortal time and naive per-protocol analyses – `time-varying-g-methods.md` §2, §4 and §6
+- Causal-claim checks: identification conditions, adjustment-set errors (M-bias, mediator adjustment, Table 2 fallacy) – `causal-inference/references/causal-identification.md`, `causal-inference/references/causal-graphs-pearl.md` §5
+- Time-varying confounding, immortal time and naive per-protocol analyses – `causal-inference/references/time-varying-g-methods.md` §2, §4 and §6
 - Statistical-misuse checks: p-values, multiple testing, overfitting, relative-risk-only reporting – `statistical-reasoning.md` §7, §11 and §13

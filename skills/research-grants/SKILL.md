@@ -958,5 +958,5 @@ Load these references as needed when working on specific aspects of grant writin
 
 For health-research questions, load the matching reference from the `epi-research` skill (`C:/Users/admin/.claude/skills/epi-research/references/`) before answering, and apply it alongside this skill:
 
-- Target-trial protocol components, time zero and grace periods for the analysis plan – `time-varying-g-methods.md` §4
-- Design and sample size – `study-designs.md`; estimator choice – `g-methods-point-treatment.md`, `causal-estimation.md`
+- Target-trial protocol components, time zero and grace periods for the analysis plan – `causal-inference/references/time-varying-g-methods.md` §4
+- Design and sample size – `study-designs.md`; estimator choice – `causal-inference/references/g-methods-point-treatment.md`, `causal-inference/references/causal-estimation.md`

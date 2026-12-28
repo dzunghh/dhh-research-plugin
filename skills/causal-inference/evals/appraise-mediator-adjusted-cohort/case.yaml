@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: appraise-mediator-adjusted-cohort
+expected_outcome: |
+  Flags adjustment for mediators (diabetes, insulin, CRP), the Table 2 fallacy for smoking, an ill-defined intervention (BMI as exposure, consistency), and causal language that overreaches the estimate, and gives an overall verdict with a better analysis.

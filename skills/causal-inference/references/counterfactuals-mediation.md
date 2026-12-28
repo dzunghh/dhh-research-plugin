@@ -5,7 +5,7 @@ TP 22.1–22.2; and Didelez & Evans APTS notes §3.4, 7. Own words; cited per cl
 *[general knowledge]* are standard practice not stated in these sources.
 
 **Contents**: A cross-source synthesis (estimands, assumptions, practice) · B Pearl on counterfactuals
-(SCMs, PN/PS, attribution, ETT) · C Pearl on mediation (CDE/NDE/NIE, mediation formula, case studies)
+(SCMs, PN/PS, attribution, ETT) · C Pearl on mediation (CDE/NDE/NIE, mediation formula, case studies) · D What If 2026 Ch. 23 (critique and defence of natural effects, separable effects)
 
 ## A. Synthesis – which mediation estimand, under which assumptions
 
@@ -117,3 +117,45 @@ Key points:
     - Only patients who *reached hospital* were sampled, which conditions on the mediator "pre-admission survival", so the study estimated only the direct effect (≈ 0).
     - The likely benefit – getting the casualty to hospital alive – is an indirect effect that the data cannot show.
 
+
+## D. What If 2026, Ch. 23 – causal mediation (book pp. 323–331)
+
+All pages read. Running example: trial of smoking cessation A, hypertension at 6 months M, myocardial infarction at 1 year Y (H&R 2026 §23.1).
+
+### Framing
+- Mediation is treated as a special case of time-varying treatment: two variables (treatment and mediator) at different times. The chapter's framework rests on hypothetical interventions mappable to a target trial, which, unlike pure direct/total indirect effects, allows empirical verification (H&R 2026 Ch. 23 intro).
+
+### 23.1 Mediation under attack
+- Pure direct effect (PDE) = E[Y^{a=1,M^{a=0}}] − E[Y^{a=0,M^{a=0}}]; total indirect effect (TIE) = E[Y^{a=1,M^{a=1}}] − E[Y^{a=1,M^{a=0}}]; they sum to the total effect by consistency. Pearl calls them natural direct/indirect effects (H&R 2026 §23.1).
+- Both are *cross-world*: E[Y^{a=1,M^{a=0}}] needs an outcome under a=1 with the mediator value from a world where a=0 – never jointly observable in one person (H&R 2026 §23.1).
+- With no unmeasured M–Y common causes, the mediation formula Σ_m E[Y | A=1, M=m] Pr[M=m | A=0] identifies it – but only if the DAG is an NPSEM-IE, which assumes cross-world independence of Y^{a=1,m} and M^{a=0} (H&R 2026 §23.1; Technical Point 23.1).
+- That independence cannot be verified by any experiment randomising A and M, singly or jointly; under the book's default FFRCISTG model the PDE and TIE are not point identified, only sharply bounded (Robins & Richardson 2010) (H&R 2026 §23.1).
+- Hence policy makers may see the PDE as lacking public-health relevance: it corresponds to no intervention (H&R 2026 §23.1). Rare exception: a crossover trial could identify a cross-world quantity (H&R 2026 §23.1, margin).
+
+### 23.2 The defence
+- Advocates tell an interventional story: nicotine-free cigarettes. If (i) nicotine affects heart disease only through hypertension and (ii) non-nicotine components do not affect hypertension, then E[Y^{a=1,M^{a=0}}] equals the risk if all smokers switched to nicotine-free cigarettes (H&R 2026 §23.2; Pearl 2001 made a similar argument).
+- This decomposes A into separable components N (affects M, not Y) and O (affects Y, not M), each in principle separately intervenable; FFRCISTG DAG with deterministic A→N, A→O (Figure 23.2) (H&R 2026 §23.2).
+- Under that story the g-formula for E[Y^{n=0,o=1}] *is* the mediation formula, even though positivity fails in the observed data (no one has N=0, O=1) – positivity is sufficient but not necessary for identification (H&R 2026 Technical Point 23.2).
+- For an NPSEM-IE believer the story adds no identification, only meaning; for an FFRCISTG believer it supplies both meaning and identification (H&R 2026 §23.2).
+- Separable direct effect of N = E[Y^{n=1,o=1}] − E[Y^{n=0,o=1}], a controlled direct effect for the component, equal to the TIE; the analogous O contrast equals the PDE (H&R 2026 §23.2).
+
+### 23.3 Empirically verifiable mediation
+- The story is refutable: a future three-arm trial (quit; standard cigarettes; nicotine-free) checks whether the nicotine-free arm's mean matches the mediation formula from the earlier trial (H&R 2026 §23.3).
+- A mismatch means at least one of: N affects Y directly; O affects M; an unmeasured M–Y common cause exists. Within-trial checks localise it: O–M association given N=0 refutes (ii); N–Y association within M and O points to (i) or confounding; an eight-arm trial also intervening on M separates those (H&R 2026 §23.3; Fine Point 23.1).
+- After refutation, NPSEM-IE advocates may still equate the PDE with the mediation formula but lose its policy justification; FFRCISTG advocates simply learn the nicotine-free effect from the new trial (H&R 2026 §23.3).
+- Not every A can be split into components making the mediation formula hold; otherwise the PDE would always be identified, contradicting the sharp bounds (H&R 2026 §23.3).
+
+### 23.4 Interventionist (separable effects) theory
+- Developed by Robins & Richardson (2010), extended by Robins, Richardson & Shpitser (2022); applied to survival, competing risks and interference (H&R 2026 §23.4, margin).
+- Reframes mediation as effects of interventions on substantively meaningful separable components of A, checkable in a six-arm future trial; arms sharing a treatment must have equal means (Stensrud et al. 2021) (H&R 2026 §23.4).
+- Components: (1) hypothesise separable components with separate contributions; (2) identifying assumptions are testable in future trials; (3) no well-defined intervention on M is needed; (4) better dialogue with subject experts; (5) identifying g-formula equals the mediation formula, but the effect refers to component interventions (H&R 2026 §23.4).
+- Fine Point 23.2: if M itself is not intervenable, M may be a surrogate for an unknown true mediator H; PDE and controlled direct effects based on M are then meaningless, but separable effects remain defined (H&R 2026 §23.4).
+- Technical Point 23.3: path-specific effects via a front-door structure can be given an interventionist reading (BMI reported to a prescriber vs BMI used for referral), and the front-door formula then follows from the g-formula (H&R 2026 §23.4).
+- Caveat: absent trials of the mediator or components, every mediation estimate is observational, needing adjustment for treatment–outcome *and* mediator–outcome confounders – assumptions more heroic than non-mediation analyses (H&R 2026 §23.4). A measured M–Y common cause that is a child of N and O raises further issues (H&R 2026 §23.4, margin).
+
+### Practical guidance for choosing a mediation estimand *[inferred from Ch. 23 and §22.1 cross-references]*
+1. Ask first whether the mediator is intervenable. If yes and the decision concerns fixing M, use a controlled direct effect (no cross-world assumption).
+2. If the policy question is about modifying the treatment (e.g. a nicotine-free product), state the separable components N and O and target separable effects; write the future multi-arm trial that would test them.
+3. Use natural (pure/total) effects only if you accept NPSEM-IE cross-world independence – say so explicitly, and give the interventional story that gives them meaning.
+4. Whatever the estimand, list and adjust for A–Y, M–Y and A–M confounders, and treat any M–Y confounder affected by A as a red flag.
+5. Report the decomposition's assumptions as falsifiable claims, and prefer sensitivity analysis or bounds when identification is doubtful.

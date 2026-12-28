@@ -29,7 +29,7 @@ Only the abstract available? Say so on the first line and mark every item that n
 
 **Reporting is not quality.** STROBE, CONSORT, PRISMA-ScR and TRIPOD say whether a study was described fully, not whether it was done well. Use them only when asked about reporting, and label the output "reporting completeness".
 
-**Boundary.** RoB 2, ROBINS-I, ROBINS-E, Newcastle–Ottawa, GRADE, and any appraisal that feeds a pooled estimate belong to the `srma` skill. Target trial emulations, Mendelian randomisation and prediction-model studies have no tool here: return to `epi-research` (TARGET statement, STROBE-MR; PROBAST is not bundled). Unpublished manuscripts and protocols go to `academic-paper-reviewer`. For a deeper look at one causal threat (confounding structure, time zero, positivity), use the `epi-research` skill (its causal-identification reference).
+**Boundary.** RoB 2, ROBINS-I, ROBINS-E, Newcastle–Ottawa, GRADE, and any appraisal that feeds a pooled estimate belong to the `srma` skill. Target trial emulations and Mendelian randomisation studies go to `causal-inference` (TARGET checklist, causal appraisal checklist; STROBE-MR); prediction-model studies have no tool here (PROBAST is not bundled). Unpublished manuscripts and protocols go to `academic-paper-reviewer`. For the causal items of any paper (confounding structure, time zero, positivity, causal language), run the `causal-inference` skill's causal appraisal checklist.
 
 ## Output – one paper
 

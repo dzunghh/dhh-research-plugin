@@ -26,7 +26,7 @@ Specify a mode or let the skill detect from context:
 | `causal` | Causal inference & DAGs | Build DAGs, backdoor criterion, identify mediators/colliders |
 | `analysis` | Statistical analysis (R/Stata) | Code templates, assumption checks, publication-ready output |
 | `interpret` | Results interpretation | Effect size, CI, Bradford Hill, bias direction |
-| `appraise` | Critical appraisal | Systematic validity assessment; TTE studies use the TARGET statement |
+| `appraise` | Critical appraisal | Systematic validity assessment; TTE studies go to `causal-inference` (TARGET) |
 | `write` | Scientific communication | Methods/Results/Discussion/Abstract, oral presentation |
 | `policy` | Ethics & policy | Ethical considerations, health policy implications, public framing |
 | `mr` | Mendelian randomization | IV assumptions, full sensitivity analysis panel |

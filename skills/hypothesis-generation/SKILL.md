@@ -300,6 +300,6 @@ When preparing hypothesis-driven research for publication, consult the **venue-t
 
 For health-research questions, load the matching reference from the `epi-research` skill (`C:/Users/admin/.claude/skills/epi-research/references/`) before answering, and apply it alongside this skill:
 
-- Draw the causal model and check identifiability before proposing data collection – `causal-graphs-pearl.md` §3 and §11
-- Mediation and mechanism hypotheses (CDE vs natural effects) – `counterfactuals-mediation.md`
-- Turn a causal hypothesis into a target-trial protocol – `time-varying-g-methods.md` §4
+- Draw the causal model and check identifiability before proposing data collection – `causal-inference/references/causal-graphs-pearl.md` §3 and §11
+- Mediation and mechanism hypotheses (CDE vs natural effects) – `causal-inference/references/counterfactuals-mediation.md`
+- Turn a causal hypothesis into a target-trial protocol – `causal-inference/references/time-varying-g-methods.md` §4
