@@ -14,7 +14,7 @@ Every number that enters a synthesis carries its **source quote** – the verbat
 | Review type | Question framework | RoB / appraisal | Synthesis | Reporting | Read |
 |---|---|---|---|---|---|
 | Intervention – RCTs | PICO(S) | RoB 2 | `binary`/`continuous`/`generic` MA | PRISMA 2020 | synthesis.md |
-| Intervention – non-randomised | PICO(S) | ROBINS-I | `generic` (adjusted estimates) | PRISMA 2020 | synthesis.md |
+| Intervention – non-randomised | PICO(S) | ROBINS-I V2 (2016 if protocol-locked) | `generic` (adjusted estimates) | PRISMA 2020 | synthesis.md |
 | Exposure / aetiology (observational) | PECO / PEO | ROBINS-E (NOS only if the user insists – flag its weaker validity) | `generic` on log scale | PRISMA 2020 (+ MOOSE) | synthesis.md |
 | Prevalence / incidence | CoCoPop | JBI prevalence checklist | `proportion` (GLMM logit) | PRISMA 2020 | synthesis.md §7 |
 | Diagnostic test accuracy | PIRD | QUADAS-2 | `dta` (bivariate) | PRISMA-DTA | dta.md |
@@ -76,13 +76,13 @@ Draw the PRISMA 2020 flow diagram with `prisma_flow.R` and fix any reconciliatio
 
 ## Scripts
 
-R 4.5 lives at `"C:\Program Files\R\R-4.5.1\bin\Rscript.exe"` and is not on PATH, so call it by full path. Run `scripts/setup.R` once; it installs the packages to the user library and is safe to rerun. Run `scripts/test_scripts.R` to check that everything works (27 checks, including a reproduction of the metafor BCG REML estimate).
+R 4.5 lives at `"C:\Program Files\R\R-4.5.1\bin\Rscript.exe"` and is not on PATH, so call it by full path. Run `scripts/setup.R` once; it installs the packages to the user library and is safe to rerun. Run `scripts/test_scripts.R` to check that everything works (29 checks, including a reproduction of the metafor BCG REML estimate).
 
 | Script | Call | Output |
 |---|---|---|
 | `meta_analysis.R` | `<data.csv> <binary\|continuous\|generic\|proportion\|dta> <outdir> [sm]` | `summary.txt`, `estimates.csv`, `forest.png`; `funnel.png` + Egger/Harbord when k ≥ 10; `sroc.png` for DTA |
 | `prisma_flow.R` | `<counts.csv> <out.html\|png\|svg\|pdf>` | PRISMA 2020 diagram. Counts go in a `data,n` file naming only the boxes you have (`assets/prisma_counts.csv`). Prints WARNING lines when counts don't reconcile |
-| `rob_plot.R` | `<rob.csv> <ROB2\|ROBINS-I\|ROBINS-E\|QUADAS-2\|ROB1> <outdir>` | `rob_traffic_light.png`, `rob_summary.png` |
+| `rob_plot.R` | `<rob.csv> <ROB2\|ROBINS-I\|ROBINS-I-V2\|ROBINS-E\|QUADAS-2\|ROB1> <outdir>` | `rob_traffic_light.png`, `rob_summary.png` |
 
 The defaults in `meta_analysis.R` are what the Methods section should say:
 - random effects, REML τ²

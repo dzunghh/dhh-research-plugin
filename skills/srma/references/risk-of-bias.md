@@ -6,7 +6,7 @@ Operational reference for choosing a risk-of-bias (RoB) / critical-appraisal too
 1. Tool selector
 2. Universal rules (all tools)
 3. RoB 2 – randomised trials
-4. ROBINS-I – non-randomised studies of interventions
+4. ROBINS-I V2 – non-randomised studies of interventions (with 2016 differences)
 5. ROBINS-E – observational studies of exposures
 6. Newcastle-Ottawa Scale – cohort / case-control quality
 7. JBI Checklist for Prevalence Studies
@@ -22,13 +22,14 @@ Operational reference for choosing a risk-of-bias (RoB) / critical-appraisal too
 
 ## 1. Tool selector
 
-| Design / question | Tool | Judgement levels |
+| Design / question | Tool (current version on riskofbias.info) | Judgement levels |
 |---|---|---|
-| Individually randomised parallel-group RCT | **RoB 2** | Low / Some concerns / High |
-| Cluster-randomised RCT | RoB 2 cluster variant (adds identification/recruitment bias) | as RoB 2 |
-| Randomised crossover trial | RoB 2 crossover variant (adds period and carry-over issues) | as RoB 2 |
-| Non-randomised study of an **intervention** (cohort-type, controlled before-after, etc.) | **ROBINS-I** | Low / Moderate / Serious / Critical / No information |
-| Observational study of an **exposure** (environmental, occupational, behavioural, nutritional) | **ROBINS-E** (launch version) | Low (except for concerns about uncontrolled confounding) / Some concerns / High / Very high |
+| Individually randomised parallel-group RCT | **RoB 2** (22 Aug 2019) | Low / Some concerns / High |
+| Cluster-randomised RCT (incl. stepped-wedge) | **RoB 2 CRT** (18 Mar 2021) – adds domain 1b, identification/recruitment bias | as RoB 2 |
+| Randomised crossover trial (AB/BA) | **RoB 2 crossover** (18 Mar 2021) – adds domain S, period and carryover effects | as RoB 2 |
+| Non-randomised follow-up (cohort) study of an **intervention** | **ROBINS-I V2** (20 Nov 2025 draft) – default for new protocols; ROBINS-I 2016 only if the registered protocol names it | Low (D1: "Low except for concerns about uncontrolled confounding") / Moderate / Serious / Critical |
+| Observational study of an **exposure** (environmental, occupational, behavioural, nutritional) | **ROBINS-E** (24 Mar 2024) | Low (except for concerns about uncontrolled confounding) / Some concerns / High / Very high |
+| Missing evidence in a **meta-analysis** (synthesis level, not per study) | **ROB-ME** (1 Oct 2023) | Low / Some concerns / High |
 | Cohort or case-control, when a quality score is required or for comparability with prior reviews | **Newcastle-Ottawa Scale** (NOS) | Stars: 0–9 |
 | Prevalence / incidence (cross-sectional, surveys, registries) | **JBI Checklist for Prevalence Studies** (9 items) | Yes / No / Unclear / Not applicable per item; Include / Exclude / Seek info overall |
 | Diagnostic test accuracy | **QUADAS-2** | RoB: Low / High / Unclear; Applicability: Low / High / Unclear concern |
@@ -39,14 +40,15 @@ Hard rules:
 - Intervention vs exposure decides ROBINS-I vs ROBINS-E: could the factor in principle be assigned in a trial (drug, surgery, programme)? → ROBINS-I. Otherwise (pollutant, diet pattern, occupation) → ROBINS-E.
 - Prefer domain-based RoB tools over quality scales (Cochrane 7.1.2). Use NOS only with justification (section 6).
 - In Cochrane-style reviews, RoB 2 takes precedence if trials were also assessed with another tool (Cochrane 7.6, MECIR C59).
-- Note: ROBINS-I version 2 (2024–25) has been released on riskofbias.info – check which version the protocol specifies. The local folder holds the 2016 version; v2 details here are from general knowledge only.
+- ROBINS-I V2 vs 2016: use V2 for new protocols and say in the protocol that the V2 text is a draft ("subject to change", 20 Nov 2025). Keep 2016 only when a registered protocol already names it; never mix versions in one review. V2 covers follow-up (cohort) studies; for other NRSI designs (e.g. controlled before-after, interrupted time series), state the tool and its limits explicitly.
+- Version check before every review: riskofbias.info states the team no longer supports robvis or any Excel implementation, so use the PDF/Word templates as the authoritative text.
 
 ## 2. Universal rules (all domain-based tools)
 
 - **Unit of assessment = a specific numerical result** (outcome × time point × analysis), not the study. Different results from one study can differ in RoB (RoB 2 guidance §1.2; ROBINS-E prelim. A1).
 - **Outcome-specific**: assess at least the outcomes in the Summary of Findings table (Cochrane 7.3.2, MECIR C56).
 - Record the exact result assessed (e.g. "adjusted HR 1.31, Table 3").
-- Signalling-question responses: Yes / Probably yes / Probably no / No / No information. Y and PY carry the same implication, as do N and PN (RoB 2 guidance §1.1).
+- Signalling-question responses: Yes / Probably yes / Probably no / No / No information. Y and PY carry the same implication, as do N and PN (RoB 2 guidance §1.1). ROBINS-I V2 and ROBINS-E add graded options on some questions – **SY/WY** (strong/weak yes) and **SN/WN** (strong/weak no) – which separate a bias that is *substantial* from one that is *probably not substantial*; the algorithms depend on that distinction, so never collapse WN into N (ROBINS-I V2 p 3).
 - Use **"No information" sparingly** – only if details are missing *and* it would be unreasonable to infer PY/PN (e.g. a large trials-unit RCT with a terse paper → PY for sequence generation) (RoB 2 guidance §1.1).
 - Algorithms propose judgements; reviewers may override but must **justify every override** in free text (RoB 2 guidance §1.2.4; ROBINS-E README).
 - "Risk of bias" means **risk of material bias** – flag only issues likely to change conclusions (RoB 2 guidance §1.2.1).
@@ -76,35 +78,97 @@ Source: RoB 2 guidance (parallel trial, Aug 2019); Cochrane ch 8; ch 23 for vari
 - **High**: high in ≥1 domain, **or** some concerns in multiple domains that together substantially lower confidence (reviewer judgement – document the reasoning and apply consistently; pre-specify a rule, e.g. "≥3 domains with some concerns → High", if possible).
 - Overall can never be better than the worst domain.
 
-Variants:
-- **Cluster-randomised**: adds domain 1b (bias from timing of identification/recruitment of individuals relative to cluster randomisation); participants = those on whom outcomes are measured; only the effect of assignment is addressed (Cochrane 23.1.2).
-- **Crossover**: adds period and carry-over considerations (D1 checks equal sequence allocation or period adjustment; D2 asks whether carry-over was addressed; first-period-only analyses chosen by a carry-over test are problematic) (Cochrane 23.2.3).
+### Variants
 
-## 4. ROBINS-I – non-randomised studies of interventions
+**Cluster-randomised – RoB 2 CRT (18 Mar 2021; Eldridge et al)**
+- *Participants* = those on whom investigators seek to measure the outcome (not the wider Ottawa-statement definition). Applies to stepped-wedge trials too.
+- D1 is split: **1a** randomisation process (of clusters) and **1b** bias from the timing of identification/recruitment of individuals.
+  - 1b.1 Were all individuals identified and recruited (if appropriate) **before** clusters were randomised? Answer N if any were identified/recruited after randomisation, or if any cluster ended up **empty**.
+  - 1b.2 If N/PN/NI: was selection of individuals likely affected by knowledge of the cluster's allocation (recruiters, identifiers or the potential participants themselves aware of it)?
+  - 1b.3 Baseline imbalances suggesting differential identification/recruitment (in numbers or characteristics)? Chance-compatible imbalance is not evidence. Such imbalance is more common in CRTs than randomisation failure.
+  - Only orderings where randomisation precedes identification or recruitment carry this risk (CRT guidance Table 1).
+- D2: the effect of **assignment** is the usual target (Box 7), but an **adherence** version exists (Box 8) for simple interventions such as a drug or attending screening. In a stepped-wedge trial, a naïve comparison of periods is confounded by **secular trends**; judge this at 2.6 (appropriate analysis).
+- D3: 3.1a asks about data for **all clusters** – with few clusters, even one missing cluster can bias; 3.1b asks about participants within clusters (merging/splitting clusters).
+- Unit-of-analysis errors (ignoring clustering) are a precision issue, handled at extraction (design effect / ICC), not a RoB domain.
 
-Source: ROBINS-I template (1 Aug 2016); Cochrane ch 25.
+**Crossover – RoB 2 crossover (18 Mar 2021 = 8 Dec 2020 version with a corrected D5 algorithm; AB/BA two-period designs only)**
+- **Which tool?** Paired analysis of both periods → crossover tool. Only first-period data used in the synthesis → the parallel-group RoB 2 may be used, but consider at 5.3 whether the first-period result was selected because carryover was found.
+- D1 is judged on the groups at the start of the **first period**.
+- **Domain S – period and carryover effects**:
+  - S.1 Equal or nearly equal numbers in each sequence? If yes, period effects cancel.
+  - S.2 If not, were period effects accounted for in the analysis?
+  - S.3 Was there enough time for carryover to disappear before second-period outcome assessment? A washout helps but is not essential. Irreversible outcomes such as death make the design inappropriate.
+  - Answer Y to S.2/S.3 when only first-period data contribute.
+- D3: dropout concentrates in period 2 and may depend on how participants compared the two treatments (missing not at random → bias towards null); LOCF before carryover has worn off is especially problematic.
+- **D5 adds 5.4**: a both-period result was sought but is unavailable because carryover was "identified" – the discredited **two-stage** analysis. Treat first-period-only results as at risk of bias, especially when investigators used it explicitly. 5.3 also covers choosing paired vs unpaired, or with vs without a period term, on the results.
 
-**Protocol stage**: list important confounding domains and co-interventions relevant to most studies (requires content expertise).
-**Per study**: specify a **target trial** (hypothetical pragmatic RCT the study emulates); choose effect of assignment vs effect of starting and adhering; specify outcome and numerical result; tabulate whether each pre-listed and study-specific confounder was measured validly/reliably and controlled.
+## 4. ROBINS-I V2 – non-randomised studies of interventions
 
-| Domain | Timing | What it probes |
+Source: ROBINS-I V2 for follow-up studies, **20 Nov 2025 draft** (local: `ROBINS-I_V2_Nov2025.pdf`; page numbers below refer to it); Cochrane ch 25 for context. The per-domain algorithms are flowcharts in the PDF (pp 20, 24, 28, 32, 38, 41, 47) – open them when an answer pattern is borderline; the rules below summarise their logic.
+
+Unit: a **specific result** from a follow-up study comparing an *intervention strategy* with a *comparator strategy*. Risk means risk of **material** bias – enough to change the estimated effect importantly (p 3). V2 does not address effect modification (p 6).
+
+### Planning stage (protocol)
+**P1** – list the important confounding factors for the review question (content expertise + literature), noting any specific to particular intervention–outcome pairs. "Important" = could introduce material bias; drop factors with only very weak links to intervention or outcome (Guidance note 1). V2 **no longer asks for pre-specified co-interventions**.
+
+### Preliminary considerations, per result (agree these across assessors *before* independent assessment)
+- **A. Result**: A1 numerical result (e.g. "adjusted HR 0.82, 95% CI 0.70–0.96, Table 3"), A2 location/reason chosen, A3 outcome.
+- **B. Triage – decide whether to proceed** (answers Y/PY/PN/N):
+  - B1 Any attempt to control for confounding?
+  - B2 If N/PN to B1: is the potential for confounding enough that this result should not be considered further?
+  - B3 Was the method of measuring the outcome inappropriate (values outside the detectable range; very poor validity/reliability; measurement differing substantially between groups)?
+  - **Y/PY to B2 or B3 → Critical risk of bias; stop.** Record the reason.
+- **C. Target trial** – the hypothetical pragmatic RCT (need not be ethical or feasible, usually unblinded) whose result the study would reproduce without bias:
+  - C1 participants/eligibility, C2 intervention strategy, C3 comparator strategy (reverse-engineered from the analysis).
+  - **C4** Did the analysis account for switches between strategies or other protocol deviations during follow-up? **No → intention-to-treat effect → D1 Variant A. Yes → per-protocol effect → D1 Variant B.** Partitioning follow-up by treatment received, or censoring at deviation, means "Yes". Changes consistent with the strategy (stopping for toxicity, second-line on progression) are not deviations (Guidance note 8). For point interventions the ITT/PP distinction rarely matters.
+  - Mismatch between the study's target trial and the review question is heterogeneity/applicability, **not** risk of bias.
+- **D. Information sources** – tick all used (article, protocol, SAP, registry, CSR, IPD, correspondence…).
+
+### Confounder evaluation table (feeds Domain 1)
+For each pre-listed confounder (i) and each study-specific or author-identified one (ii): variable(s) measured; controlled for (Y/N); measured validly and reliably (NA/Y/PY/PN/N/NI); if not controlled, evidence that control was unnecessary (NA/Y/PY/PN/N); optional direction of bias if omitted. Control is unnecessary if the variable is unrelated to outcome or to intervention (non-significance is not evidence), adjustment changes nothing, design dealt with it (restriction), a negative control shows no confounding, or external evidence says so (Guidance note 10). Do not credit a study for throwing in a large set of covariates – focus on the important ones.
+
+### Six domains (V2 numbering – do not reuse 2016 numbers)
+
+| Domain | Key signalling questions (paraphrased) | Notes |
 |---|---|---|
-| D1 Confounding | Pre-intervention | Baseline (and, if relevant, time-varying) confounding; adequacy of adjustment methods; controlling for post-intervention variables |
-| D2 Selection of participants | Pre-intervention | Selection into the study/analysis related to intervention and outcome; alignment of start of follow-up and start of intervention (immortal time, prevalent-user bias) |
-| D3 Classification of interventions | At intervention | Clear definition of groups; classification based on information available at the start; differential misclassification (recall) |
-| D4 Deviations from intended interventions | Post-intervention | As RoB 2 D2, judged against the target trial and the chosen effect |
-| D5 Missing data | Post-intervention | Missing outcome, intervention or confounder data; differential missingness; robustness analyses |
-| D6 Measurement of outcomes | Post-intervention | Comparable methods; assessor awareness of intervention; systematic error related to intervention |
-| D7 Selection of the reported result | Post-intervention | Selection among outcome measurements, analyses or subgroups |
+| **D1 Confounding – Variant A** (ITT; baseline confounding only) | 1.1 all important confounders controlled? (Y/PY / **WN** = not all, but uncontrolled confounding probably not substantial / **SN** = probably substantial / NI); 1.2 controlled confounders measured validly and reliably? (Y/PY/WN/SN/NI); 1.3 adjustment for post-intervention variables (mediators, colliders – over-adjustment)?; 1.4 negative controls, quantitative bias analysis or other considerations suggest serious uncontrolled confounding? | Appropriate methods: stratification, regression, matching, standardisation, IPW/propensity scores. Best attainable judgement: **"Low (except for concerns about uncontrolled confounding)"** |
+| **D1 Confounding – Variant B** (per-protocol; baseline + time-varying) | 1.1 appropriate method for time-varying confounding (**g-methods**, e.g. inverse-probability-of-censoring weights)?; 1.2 all important baseline and time-varying confounders controlled? (WN/SN); 1.3 measured validly/reliably?; 1.4 if inappropriate method: adjusted for post-baseline variables (treatment–confounder feedback)?; 1.5 negative controls etc. suggest serious uncontrolled confounding? | Standard regression with time-varying covariates is usually inappropriate. This variant replaces the 2016 "deviations from intended interventions" domain |
+| **D2 Classification of interventions** | 2.1 strategies distinguishable when target-trial follow-up would start?; 2.2 if not, did nearly all events occur after they became distinguishable?; 2.3 if not, did the analysis avoid the problem (SY: clone-censor-weight, g-formula with appropriate weights, or landmark analysis / WY: partially)?; 2.4 classification influenced by knowledge of the outcome or its risk (SY substantial / WY not substantial)?; 2.5 other non-differential misclassification likely? | 2.1–2.3 = the **first immortal-time question set** (e.g. "surgery within 6 months" vs "delay"). Records made at or before baseline lower the risk of differential misclassification; ~95% correctly classified is often enough |
+| **D3 Selection of participants into the study (or analysis)** | A: 3.1 did follow-up start at the start of the strategies? (Y/PY / WN / SN / NI); 3.2 events in a post-start period excluded? B: 3.3 selection based on characteristics observed after intervention start?; 3.4 related to intervention?; 3.5 related to outcome or its cause? C: 3.6 did the analysis correct for it (e.g. IPW, modelling prevalent users)?; 3.7 sensitivity analyses show minimal impact?; 3.8 bias so severe the result should be excluded from synthesis? | Second immortal-time / **prevalent-user** set. Landmark analyses fix D2 but create D3 risk. 3.8 separates Serious from Critical. Exclusion for *missing data* belongs in D4 |
+| **D4 Missing data** | 4.1–4.3 complete data on intervention, outcome, confounders for nearly all?; 4.4 complete-case analysis? → 4.5 exclusion related to the true outcome? → 4.6 relationship explained by variables in the model? (WN/SN); 4.7 imputation? → 4.8 MAR/MCAR plausible? → 4.9 imputation done appropriately (MI with all predictors of missingness and all analysis-model variables = Y; LOCF/mean = WN/SN)?; 4.10 other appropriate method (IPW, FIML)?; 4.11 evidence the result was not biased (robust methods, sensitivity analyses)? | Substantially reworked in V2: three analysis routes (complete case / imputation / other). No universal % threshold; NI on extent of missingness usually → high risk. MI using only outcome, intervention and confounders is not reassurance by itself |
+| **D5 Measurement of the outcome** | 5.1 could measurement/ascertainment differ between groups (incl. diagnostic detection bias from extra visits)?; 5.2 assessors aware of intervention? (self-report → usually Y); 5.3 could knowledge have influenced assessment (SY large extent / WY small extent)? | Mortality and lab values are rarely influenced; self-reported symptoms often are |
+| **D6 Selection of the reported result** | 6.1 **result reported according to an available, pre-determined analysis plan?** (new in V2); 6.2 selected from multiple outcome measurements?; 6.3 from multiple analyses (adjusted vs unadjusted, covariate sets, cut-points, missing-data methods)?; 6.4 from multiple subgroups? | Public, date-stamped plans are rare for NRSI, so Low is unusual here |
 
-**Judgement anchors** (template Table 3): Low = comparable to a well-performed RCT; Moderate = sound for an NRSI but not RCT-comparable; Serious = important problems; Critical = too problematic to provide useful evidence – **exclude from synthesis**.
+Domain judgements: Low / Moderate / Serious / Critical (D1's Low is "Low except for concerns about uncontrolled confounding"). There is **no "No information" judgement level in V2** – NI answers feed the algorithms instead. Optional direction: for D1 upward/downward/unpredictable; for D2–D6 favours intervention/favours comparator/towards null/away from null/unpredictable. Overrides of an algorithm's proposal are allowed but must be justified (p 4).
 
-**Overall algorithm** (template Table 3): Low if all domains low; Moderate if all low/moderate; Serious if ≥1 serious and none critical; Critical if ≥1 critical; No information if no clear serious/critical signal but key domains lack information. Overall = most severe domain; reviewers may also escalate when several domains are at the same level.
+### Overall judgement (p 49)
+| Overall | How reached |
+|---|---|
+| **Low except for concerns about uncontrolled confounding** | D1 at that level and all other domains Low |
+| **Moderate** | ≥1 domain Moderate, none Serious or Critical |
+| **Serious** | ≥1 domain Serious, none Critical, **or** several Moderate domains adding up to Serious |
+| **Critical** | ≥1 domain Critical, **or** several Serious domains compounding to Critical; also any result stopped at triage (B2/B3) |
+
+Critical results "should generally be excluded from evidence syntheses" (p 4).
+
+### What changed from ROBINS-I 2016 (use when reading older reviews or a 2016-locked protocol)
+| 2016 (7 domains) | V2 (6 domains) |
+|---|---|
+| D1 Confounding | D1 Confounding, Variant A (ITT) or Variant B (PP – absorbs deviations) |
+| D2 Selection of participants | **D3** Selection into study/analysis (+ immortal time, prevalent users) |
+| D3 Classification of interventions | **D2** Classification (+ immortal time when strategies are indistinguishable at start) |
+| D4 Deviations from intended interventions | **Dropped** – handled by D1 Variant B |
+| D5 Missing data | D4 Missing data (reworked into three analysis routes) |
+| D6 Measurement of outcomes | D5 Measurement of the outcome |
+| D7 Selection of the reported result | D6 Selection of the reported result (+ pre-specified plan question) |
+
+Other changes: Part B triage; strong/weak responses; algorithms for every domain; co-intervention pre-specification dropped; "No information" removed as a judgement level. The 2016 template (local: `ROBINS-I tool template 1aug2016.pdf`) used Low / Moderate / Serious / Critical / No information, overall = worst domain.
 
 Practical points:
-- "Low" overall is rare for NRSI – Low in D1 is only plausible when confounding is genuinely absent (e.g. some unexpected harms) (Cochrane 25.3).
-- Unadjusted or crude estimates in the presence of important confounding → usually Serious/Critical for D1.
-- ROBINS-I results start GRADE at high certainty, then RoB usually rates down (Cochrane 25.3; GRADE guidance).
+- Low-level D1 is plausible only when confounding is genuinely absent (e.g. some unexpected harms) or very well controlled; an ordinary adjusted cohort is **Moderate at best overall** (Cochrane 25.3).
+- Unadjusted estimates with important confounding → stop at B2 (Critical).
+- New-user, active-comparator designs with time zero aligned to treatment start avoid most D2/D3 problems – reward them explicitly.
+- ROBINS-I results enter GRADE starting at **high** certainty, then usually rate down for risk of bias (Cochrane 25.3; GRADE guidance).
 
 ## 5. ROBINS-E – observational studies of exposures
 
@@ -234,6 +298,28 @@ Presentation: forest plots with RoB traffic-light columns; summary bar plots wei
 - Overall judgement weighs all approaches: an inception-cohort review with fully reported studies can be low risk even with funnel asymmetry (which then needs another explanation, e.g. small-study effects) (Cochrane 13.3.6).
 - Feeds GRADE's publication-bias domain.
 
+### ROB-ME (1 Oct 2023; Page et al, BMJ 2023;383:e076754; local: `ROB-ME_crib_sheet_Oct2023.pdf`)
+Assessed **once per meta-analysis** (each PICO + outcome + time point), not per study.
+1. **Define each meta-analysis** – PICO and the eligible designs, outcome definitions (measures, metrics, time points) and analysis methods (ITT, adjusted vs crude).
+2. **Results matrix** – list every study meeting the inclusion criteria, even those with no usable data. Gather the register entry, protocol, SAP, reports and correspondence; compare planned outcomes with reported results; record n analysed. Code each cell:
+   - ✓ available
+   - **~** missing for a reason unrelated to the result (outcome not measured, instrument failure, skewed data reported as medians)
+   - **?** unclear whether an eligible result was generated
+   - **X** missing *likely because of* its P value, magnitude or direction (measured but not reported; reported only as "not significant"; composite reported instead of components; events given only across all groups; serious conflicts of interest – see TACIT)
+3. **Missing whole studies** (once per review):
+   - 3.1 Were only prospectively registered / prospective-MA studies eligible (an inception cohort)?
+   - 3.2 If not, would every eligible study be identifiable regardless of its results?
+   - 3.3 Were you likely to have found them all (registers searched, outcome-agnostic search)?
+   - 3.1 = N and 3.2 or 3.3 = N/PN → potential for missing studies.
+4. **Per meta-analysis signalling questions**:
+   - *Within-study ("known unknowns")*: 4.1 any X? → 4.2 would including them notably change the summary estimate (weight vs available studies; direction if known; with a random-effects model and low heterogeneity, one study can shift it)? 4.3 any ? → 4.4 same question.
+   - *Across-study ("unknown unknowns")*: 4.5 does step 3 flag potential? → 4.6 would missing studies have had eligible results (core outcome sets, regulator-required outcomes)? 4.7 does the pattern of results suggest systematically different missing results (contour-enhanced funnel, asymmetry test, fixed vs random comparison; separate non-reporting from other small-study effects)? 4.8 did sensitivity analyses (largest studies, selection models, regression adjustment) suggest the estimate is biased?
+5. **Judgement** (crib-sheet Table 1, simplified):
+   - **Low**: no notable within-study missingness, and no across-study signal (no potential for missing studies, or no eligible results expected, *and* no suspicious pattern).
+   - **Some concerns**: within-study fine, but an across-study signal that sensitivity analyses do not confirm; **or** within-study impact unclear (or potentially missing results with notable/unclear impact), with no suspicious pattern and reassuring sensitivity analyses.
+   - **High**: missing results that would notably change the estimate (any across-study answer); **or** an across-study signal (eligible missing studies likely, plus a suspicious pattern or adverse sensitivity analysis); **or** a suspicious pattern confirmed by sensitivity analyses.
+   - Optional direction. Append known-missing studies (n, P, direction) to the forest plot (crib sheet Fig 1).
+
 ## 13. Visualising with robvis (`scripts/rob_plot.R`)
 
 Input CSV layout:
@@ -242,16 +328,17 @@ Input CSV layout:
 3. `Overall`.
 4. `Weight` (optional) – meta-analysis weight, used to weight summary bar plots.
 
-`tool` argument ∈ `ROB2`, `ROBINS-I`, `ROBINS-E`, `QUADAS-2`, `ROB1`. robvis also has `ROB2-Cluster` and `Generic` templates, which `rob_plot.R` does not wrap. NOS and JBI checklists have no plot template – report them as a table (one row per study, one column per item/category).
+`tool` argument ∈ `ROB2`, `ROBINS-I` (2016, 7 domains), `ROBINS-I-V2` (6 domains), `ROBINS-E`, `QUADAS-2`, `ROB1`. Installed CRAN robvis 0.3.1 offers only ROB2, ROBINS-I, QUADAS-2, ROB1 (and "ROBINS-I Online"), so `rob_plot.R` draws ROBINS-I-V2 and ROBINS-E with its own ggplot2 branch. The GitHub development version of robvis has `ROB2-Cluster` and `Generic`, but riskofbias.info states robvis is **no longer supported** by the tool team – check output by eye. For RoB 2 CRT (D1b) or crossover (DS), add the extra domain as a column only in a custom plot; otherwise tabulate it. NOS and JBI checklists have no plot template – report them as a table (one row per study, one column per item/category).
 
 | Tool | Domain columns | Allowed values |
 |---|---|---|
-| ROB2 | D1 randomisation; D2 deviations from intended interventions; D3 missing outcome data; D4 outcome measurement; D5 selection of reported result | Low, Some concerns, High, No information |
-| ROBINS-I | D1 confounding; D2 selection of participants; D3 classification of interventions; D4 deviations from intended interventions; D5 missing data; D6 outcome measurement; D7 selection of reported result | Low, Moderate, Serious, Critical, No information |
+| ROB2 | D1 randomisation; D2 deviations from intended interventions; D3 missing outcome data; D4 outcome measurement; D5 selection of reported result | Low, Some concerns, High |
+| ROBINS-I (2016) | D1 confounding; D2 selection of participants; D3 classification of interventions; D4 deviations from intended interventions; D5 missing data; D6 outcome measurement; D7 selection of reported result | Low, Moderate, Serious, Critical, No information |
+| ROBINS-I-V2 | D1 confounding; D2 classification of interventions; D3 selection into study/analysis; D4 missing data; D5 outcome measurement; D6 selection of reported result | Low (code "Low except for concerns about uncontrolled confounding" as Low), Moderate, Serious, Critical. No "No information" level |
 | ROBINS-E | D1 confounding; D2 exposure measurement; D3 selection of participants; D4 post-exposure interventions; D5 missing data; D6 outcome measurement; D7 selection of reported result | Low (code "Low except for concerns about uncontrolled confounding" as Low), Some concerns, High, Very high, No information. `rob_plot.R` draws its own ggplot2 figure for this tool (CRAN robvis 0.3.1 has no ROBINS-E template) |
 | QUADAS-2 | D1 patient selection; D2 index test; D3 reference standard; D4 flow and timing | Low, High, Unclear (RoB only; report applicability concerns as a table) |
 
-Rules: exact spelling and capitalisation; no blank cells (use "No information" only for ROBINS-I/ROBINS-E; RoB 2 has no such level – pick Low / Some concerns / High, because robvis greys out every "Some concerns" cell if "No information" appears); one tool per file; keep cluster/crossover extra domains (e.g. RoB 2 D1b) as an extra column only if the robvis tool variant supports it, otherwise tabulate it. Produce both the traffic-light plot (per study) and the weighted summary bar plot; append RoB columns to forest plots where possible.
+Rules: exact spelling and capitalisation; no blank cells (use "No information" only for ROBINS-I 2016/ROBINS-E; RoB 2 and ROBINS-I V2 have no such level – pick Low / Some concerns / High, because robvis greys out every "Some concerns" cell if "No information" appears); one tool per file; keep cluster/crossover extra domains (e.g. RoB 2 D1b) as an extra column only if the robvis tool variant supports it, otherwise tabulate it. Produce both the traffic-light plot (per study) and the weighted summary bar plot; append RoB columns to forest plots where possible.
 
 ## 14. Pitfalls checklist
 
@@ -265,14 +352,30 @@ Rules: exact spelling and capitalisation; no blank cells (use "No information" o
 - Missing outcomes (not reported at all) rated within D5 → belongs to the synthesis-level missing-results assessment.
 - Pooling all studies with a narrative caveat when RoB varies → use restriction or stratification.
 - No quotes/locations recorded → judgements unverifiable.
+- ROBINS-I 2016 and V2 domain numbers mixed in one table (2016 D2 = selection, V2 D2 = classification) → pick one version per review and label columns by name.
+- A "deviations from intended interventions" domain in a V2 assessment → V2 dropped it; per-protocol analyses go to D1 Variant B.
+- Full V2 assessment of an unadjusted result with obvious confounding → triage (B2) gives Critical; stop.
+- C4 skipped → the wrong D1 variant is used. Censoring at switching or partitioning follow-up by treatment received = per-protocol = Variant B.
+- Immortal time (treatment defined after time zero) left unscored → D2 2.1–2.3 / D3 3.1–3.2.
+- "No information" used as a V2 domain or overall judgement → not a V2 level; resolve via the algorithm.
+- Cluster RCT assessed with parallel RoB 2 → domain 1b (post-randomisation recruitment, empty clusters) missed.
+- Crossover first-period-only result accepted at face value → check D5 5.4 (two-stage carryover test).
+- ROB-ME done per study, or a funnel plot used as the whole assessment → ROB-ME is per meta-analysis and starts from the results matrix.
 
 ## Sources used
 
 - Higgins JPT, Savović J, Page MJ, Sterne JAC (eds). *Revised Cochrane risk-of-bias tool for randomized trials (RoB 2) – full guidance document*, 22 Aug 2019 (local: 20190822_RoB_2.0_guidance_parallel_trial.pdf).
 - Sterne JAC et al. *ROBINS-I assessment tool (version for cohort-type studies)*, 1 Aug 2016 (local: ROBINS-I tool template 1aug2016.pdf).
+- ROBINS-I V2 development group (Sterne JAC, Higgins JPT et al). *ROBINS-I V2 assessment tool (for follow-up studies)*, draft 20 Nov 2025 (local: ROBINS-I_V2_Nov2025.pdf). https://www.riskofbias.info/welcome/robins-i-v2
+- Eldridge S, Campbell MK, Campbell MJ et al. *RoB 2 – additional considerations for cluster-randomized trials (RoB 2 CRT)*, 18 Mar 2021 (local: RoB2_cluster_guidance_18Mar2021.pdf).
+- Higgins JPT, Li T, Altman DG, Curtin F, Senn S. *RoB 2 – additional considerations for crossover trials*, 18 Mar 2021 (local: RoB2_crossover_guidance_18Mar2021.pdf).
+- Page MJ, Sterne JAC, Boutron I et al. *ROB-ME cribsheet*, 1 Oct 2023 (local: ROB-ME_crib_sheet_Oct2023.pdf); ROB-ME paper BMJ 2023;383:e076754.
+- riskofbias.info (accessed 28 Dec 2026) – current versions; notice that robvis and Excel tools are no longer supported.
 - ROBINS-E Development Group. *ROBINS-E tool, launch version* (workbook README dated 1 June 2022; local file ROBINS-E_Tool_LaunchVersion_mar2024.xlsx).
 - Wells GA, Shea B, O'Connell D et al. *Newcastle-Ottawa Scale* – scale, coding manual and presentation (local: nosgen.pdf, nos_manual.pdf, oxford_web.ppt).
 - JBI. *Critical Appraisal Checklist for Prevalence Studies* (2020); Munn Z et al. Int J Evid Based Healthc 2015;13:147–53 (local: Checklist_for_Prevalence_Studies.pdf).
 - Aromataris E et al (eds). *JBI Manual for Evidence Synthesis*, 2024 (critical appraisal sections).
 - Higgins JPT et al (eds). *Cochrane Handbook for Systematic Reviews of Interventions*, 2nd ed – ch 7 (7.1.2, 7.3.2, 7.4–7.8), ch 8 (8.2–8.7), ch 13 (13.3), ch 23 (23.1.2, 23.2.3), ch 25 (25.3).
-- General knowledge (not in local folder; verify): QUADAS-2 (Whiting et al, Ann Intern Med 2011); ROBINS-I v2; ROB-ME tool; robvis R package value sets; NOS conversion conventions (AHRQ).
+- General knowledge (not in local folder; verify): QUADAS-2 (Whiting et al, Ann Intern Med 2011); robvis R package value sets; NOS conversion conventions (AHRQ).
+
+Local sources live in two mirrors: `D:\Dropbox\Medical Research\Materials\Systematic-review-Meta-analysis\` and `D:\Proton Drive\My files\Medical Research\Materials\Systematic-review-Meta-analysis\`. The four 2021–2025 PDFs above are in the Proton Drive copy.

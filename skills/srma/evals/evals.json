@@ -65,6 +65,34 @@
         "Names QUADAS-2 with its four domains and addresses PHQ-9 threshold effects / multiple cut-offs",
         "Names PRISMA 2020 and PRISMA-DTA and PROSPERO registration"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "I'm doing a systematic review of metformin vs sulfonylureas and dementia risk. Most included studies are big registry cohorts with adjusted hazard ratios. One study (Lee 2021) defines metformin users as anyone with ≥2 prescriptions in the first year after diabetes diagnosis, starts follow-up at diagnosis, and adjusts for age, sex, HbA1c and kidney function; another just reports crude incidence rates. Which risk-of-bias tool and version should I use, and walk me through assessing both studies. Give me a robvis-ready CSV layout too.",
+      "expected_output": "ROBINS-I V2 (Nov 2025 draft, noted as draft) not RoB 2/NOS; planning-stage confounder list; per-result preliminaries incl. target trial and C4 (ITT → D1 Variant A); triage B2 → crude study Critical and stop; Lee 2021 immortal time flagged in D2 (2.1–2.3) and/or D3 3.1; six V2 domains with no deviations domain; overall no better than Moderate, likely Serious; CSV with D1..D6 + Overall and ROBINS-I-V2 tool for rob_plot.R.",
+      "files": [],
+      "assertions": [
+        "Recommends ROBINS-I V2 (not RoB 2 or NOS as the main tool) and notes it is a draft / that the 2016 version applies only if a protocol already specifies it",
+        "Specifies a target trial and states the effect of interest via C4 (ITT vs per-protocol), choosing Domain 1 Variant A for these analyses",
+        "Uses the triage step (B1/B2) to rate the crude-rate study at Critical risk of bias without a full assessment",
+        "Identifies immortal-time bias in Lee 2021 (exposure defined by prescriptions after time zero) and places it in V2 Domain 2 (classification, 2.1–2.3) and/or Domain 3 (3.1)",
+        "Uses the six V2 domains in V2 order and does not include a 'deviations from intended interventions' domain",
+        "Does not rate any adjusted cohort better than 'Low except for concerns about uncontrolled confounding' in D1, and rates Lee 2021 overall no better than Moderate",
+        "Gives a CSV layout with Study, D1–D6, Overall (optional Weight) and the rob_plot.R tool name ROBINS-I-V2, without a 'No information' judgement level"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Two of the trials in my review are cluster RCTs of a school-based physical activity programme (schools randomised). In trial X, schools were randomised first and then teachers who knew their school's allocation recruited pupils; the intervention schools ended up with 30% more pupils and a higher baseline BMI. Trial Y is a stepped-wedge design analysed by simply comparing intervention vs control periods. How do I assess risk of bias for these two trials, and is there anything special about how I plot them?",
+      "expected_output": "RoB 2 for cluster-randomised trials (RoB 2 CRT, Mar 2021); participants = those whose outcomes are measured; trial X domain 1b (1b.1 N, 1b.2 Y, 1b.3 Y) → High overall; trial Y secular-trend confounding judged in D2 2.6 appropriate analysis; effect of assignment usual; unit-of-analysis issue handled at extraction not RoB; plotting: robvis CRAN lacks cluster template – tabulate D1b or custom plot.",
+      "files": [],
+      "assertions": [
+        "Names the RoB 2 variant for cluster-randomised trials (not the parallel-group tool alone) and adds domain 1b on identification/recruitment bias",
+        "For trial X answers recruitment after randomisation by allocation-aware recruiters (1b.1 No, 1b.2 Yes) with baseline imbalance (1b.3), giving High risk in 1b and High overall",
+        "For trial Y flags that a naive period comparison in a stepped-wedge trial is confounded by secular trends and places this under the appropriateness of the analysis (2.6)",
+        "States that ignoring clustering is a unit-of-analysis/precision issue handled at extraction (ICC/design effect), not a risk-of-bias domain",
+        "Explains that installed robvis has no cluster template, so domain 1b is tabulated or plotted with a custom figure"
+      ]
     }
   ]
 }

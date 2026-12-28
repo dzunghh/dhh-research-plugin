@@ -85,6 +85,14 @@ robe <- data.frame(Study = c("Cohort A", "Cohort B"), D1 = c("Some concerns", "V
 write.csv(robe, file.path(out, "robe.csv"), row.names = FALSE)
 run("rob_plot.R", file.path(out, "robe.csv"), "ROBINS-E", file.path(out, "robe"))
 check(exists_nonempty(file.path(out, "robe", "rob_traffic_light.png")), "ROBINS-E traffic light")
+run("rob_plot.R", file.path(assets, "rob_template_robinsi_v2.csv"), "ROBINS-I-V2", file.path(out, "robi2"))
+check(exists_nonempty(file.path(out, "robi2", "rob_traffic_light.png")) &&
+      exists_nonempty(file.path(out, "robi2", "rob_summary.png")), "ROBINS-I V2 traffic light + summary")
+robi16 <- cbind(read.csv(file.path(assets, "rob_template_robinsi_v2.csv"), check.names = FALSE)[, 1:7], D7 = "Low")
+robi16 <- robi16[, c("Study", paste0("D", 1:7))]; robi16$Overall <- "Moderate"
+write.csv(robi16, file.path(out, "robi16.csv"), row.names = FALSE)
+res <- suppressWarnings(system2(rscript, c(shQuote(file.path(here, "rob_plot.R")), shQuote(c(file.path(out, "robi16.csv"), "ROBINS-I-V2", file.path(out, "robi16")))), stdout = TRUE, stderr = TRUE))
+check(!is.null(attr(res, "status")) && any(grepl("2016 ROBINS-I", res)), "ROBINS-I-V2 rejects a 7-domain (2016) file")
 
 # 5. HKSJ interval is never narrower than the classic random-effects interval.
 bin <- read.csv(file.path(out, "binary", "estimates.csv"))
